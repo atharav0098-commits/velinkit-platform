@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme {
+  /* Surface: warm paper stock */
+  --color-paper: #f7f5f1;
+  --color-paper-deep: #efece4;
+  --color-surface: #ffffff;
+
+  /* Ink */
+  --color-ink: #141414;
+  --color-ink-soft: #2c2a26;
+  --color-muted: #5f5b53;
+  --color-faint: #756f65;
+
+  /* Hairlines */
+  --color-rule: #e3dfd7;
+  --color-rule-strong: #cfc9be;
+
+  /* Single accent: oxidised copper */
+  --color-copper: #b4531f;
+  --color-copper-deep: #8f3f14;
+  --color-copper-wash: #f5e9e0;
+
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-editorial: var(--font-instrument), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-plex), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: 15px;
+    line-height: 1.6;
+    font-feature-settings: "cv05" 1, "ss01" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--color-copper);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-copper);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* ── Typographic details ─────────────────────────────────────── */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.numeral {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+}
+
+.editorial {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.display-tight {
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+
+/* ── Hairline grid overlay ───────────────────────────────────── */
+.grid-lines {
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--color-rule) 0 1px,
+    transparent 1px calc(100% / 6)
+  );
+  background-size: 100% 100%;
+}
+
+.paper-grain {
+  background-image: radial-gradient(
+      circle at 20% 30%,
+      rgba(180, 83, 31, 0.05),
+      transparent 55%
+    ),
+    radial-gradient(circle at 85% 75%, rgba(20, 20, 20, 0.04), transparent 50%);
+}
+
+/* ── Motion ──────────────────────────────────────────────────── */
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.anim-fade-up {
+  animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
